@@ -61,7 +61,10 @@
 
   function collect() {
     return {
-      name: val('name'), studentId: val('studentId'), phone: val('phone'), email: val('email'),
+      name: val('name'), studentId: val('studentId'),
+      // 휴대폰 자동완성이 넣는 공백이나 +82 형식을 010 형식으로 맞춤
+      phone: val('phone').replace(/[\s().]/g, '').replace(/^\+82-?0?/, '0'),
+      email: val('email'),
       slot: (form.querySelector('input[name="slot"]:checked') || {}).value || '',
       note: val('note'), agree: form.elements.agree.checked, website: val('website')
     };
@@ -98,7 +101,13 @@
     e.preventDefault();
     clearErrs(); formErr.textContent = '';
     var d = collect();
-    if (!validate(d)) { formErr.textContent = '입력 내용을 확인해 주세요.'; return; }
+    if (!validate(d)) {
+      formErr.textContent = '입력 내용을 확인해 주세요.';
+      // 휴대폰에서는 오류가 화면 밖에 있을 수 있어 첫 오류 위치로 이동
+      var first = form.querySelector('.err[data-for]:not(:empty)');
+      if (first) first.scrollIntoView({ block: 'center' });
+      return;
+    }
     if (!url) { formErr.textContent = '아직 연결되지 않았습니다. 담당자에게 문의해 주세요.'; return; }
 
     submitBtn.disabled = true; submitBtn.textContent = '제출 중…';
