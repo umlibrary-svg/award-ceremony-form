@@ -25,12 +25,23 @@
     slotsBox.appendChild(title); slotsBox.appendChild(grid);
   });
 
+  // 불참은 시간을 차지하지 않아 여러 팀이 고를 수 있습니다.
+  var ABSENT = '불참';
+  (function () {
+    var label = document.createElement('label'); label.className = 'slot absent';
+    var input = document.createElement('input');
+    input.type = 'radio'; input.name = 'slot'; input.value = ABSENT;
+    var text = document.createElement('span'); text.textContent = '참석이 어려워요 (불참)';
+    label.appendChild(input); label.appendChild(text); slotsBox.appendChild(label);
+  })();
+
   // 이미 예약된 시간은 선택하지 못하게 표시. 조회에 실패해도 서버가 중복을 다시 확인합니다.
   function loadTaken() {
     if (!url) return;
     fetch(url).then(function (r) { return r.json(); }).then(function (res) {
       if (!res || !res.ok || !res.taken) return;
       form.querySelectorAll('input[name="slot"]').forEach(function (i) {
+        if (i.value === ABSENT) return;
         var taken = res.taken.indexOf(i.value) >= 0;
         i.disabled = taken;
         if (taken) i.checked = false;
@@ -63,7 +74,7 @@
     if (!/^\d{10}$/.test(d.studentId)) bad('studentId', '학번 10자리를 숫자로 입력해 주세요.');
     if (!/^01\d-?\d{3,4}-?\d{4}$/.test(d.phone)) bad('phone', '휴대폰 번호를 확인해 주세요.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) bad('email', '이메일 주소를 확인해 주세요.');
-    if (!d.slot) bad('slot', '참석 시간을 선택해 주세요.');
+    if (!d.slot) bad('slot', '참석 시간 또는 불참을 선택해 주세요.');
     if (!d.agree) bad('agree', '개인정보 수집·이용에 동의해 주세요.');
     return ok;
   }
@@ -72,7 +83,7 @@
     var parts = d.slot.split(' ');
     var day = DAYS.filter(function (x) { return x[0] === parts[0]; })[0];
     var rows = [['이름', d.name], ['학번', d.studentId], ['연락처', d.phone], ['이메일', d.email],
-      ['참석 시간', day[1] + ' ' + parts[1]]];
+      ['참석 시간', d.slot === ABSENT ? ABSENT : day[1] + ' ' + parts[1]]];
     if (d.note) rows.push(['전달 사항', d.note]);
     summary.textContent = '';
     rows.forEach(function (r) {
