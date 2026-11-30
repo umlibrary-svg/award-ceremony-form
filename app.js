@@ -85,8 +85,12 @@
   function showSummary(d) {
     var parts = d.slot.split(' ');
     var day = DAYS.filter(function (x) { return x[0] === parts[0]; })[0];
-    var rows = [['이름', d.name], ['학번', d.studentId], ['연락처', d.phone], ['이메일', d.email],
-      ['참석 시간', d.slot === ABSENT ? ABSENT : day[1] + ' ' + parts[1]]];
+    var absent = d.slot === ABSENT;
+    // 참석 시간은 캡처해서 확인하기 쉽도록 크게 따로 표시
+    document.getElementById('capture').hidden = absent;
+    document.getElementById('whenLabel').textContent = absent ? '참석 여부' : '참석 시간';
+    document.getElementById('when').textContent = absent ? ABSENT : day[1] + '\n' + parts[1];
+    var rows = [['이름', d.name], ['학번', d.studentId], ['연락처', d.phone], ['이메일', d.email]];
     if (d.note) rows.push(['전달 사항', d.note]);
     summary.textContent = '';
     rows.forEach(function (r) {
