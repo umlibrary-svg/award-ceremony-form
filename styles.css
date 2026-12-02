@@ -30,6 +30,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #C9C3FF;border-color:v
 button{width:100%;min-height:52px;border:0;border-radius:16px;background:var(--violet);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 button:hover{background:#4A3BE6}
 button:disabled{opacity:.6;cursor:wait}
+.linkbtn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;border-radius:16px;background:var(--violet);color:#fff;font-size:17px;font-weight:700;text-decoration:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .when{margin:16px 0;padding:18px 12px;border-radius:18px;background:var(--bg);border:3px solid var(--violet);text-align:center}
 .when span{display:block;font-size:14px;font-weight:700;color:var(--muted)}
