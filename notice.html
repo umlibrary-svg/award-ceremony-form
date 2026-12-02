@@ -3,84 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=./">
+<link rel="canonical" href="./">
 <title>시상식 안내 · AI 숏폼 영상공모전</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="notice.css">
 </head>
 <body>
-<main class="wrap">
-  <header class="head">
-    <p class="eyebrow">2026 연세 AX 스타트 · AI 숏폼 영상공모전</p>
-    <h1>시상식 안내</h1>
-    <p class="lead">시상식은 12월 7일(월)~8일(화), 언더우드기념도서관 1층 Y-FLEX에서 진행됩니다. 아래 일정에서 본인의 시간을 확인해 주세요.</p>
-  </header>
-
-  <section class="card">
-    <h2>시상식 일정</h2>
-    <div id="cal" class="pcal"></div>
-    <p id="calMsg" class="muted" role="status"></p>
-  </section>
-
-  <form id="form" class="card" novalidate>
-    <h2>상장 제작 정보</h2>
-    <p class="muted">상장 제작을 위해 아래 내용을 작성해 주세요.</p>
-
-    <div class="field">
-      <label for="name">이름</label>
-      <input id="name" name="name" type="text" autocomplete="name" required maxlength="20">
-      <p class="err" data-for="name"></p>
-    </div>
-    <div class="field">
-      <label for="studentId">학번</label>
-      <input id="studentId" name="studentId" type="text" inputmode="numeric" required maxlength="10" placeholder="숫자 10자리">
-      <p class="err" data-for="studentId"></p>
-    </div>
-    <div class="field">
-      <label for="college">소속 대학</label>
-      <input id="college" name="college" type="text" list="colleges" required maxlength="30" placeholder="예) 언더우드국제대학, 문과대학">
-      <datalist id="colleges">
-        <option value="문과대학"><option value="상경대학"><option value="경영대학"><option value="이과대학">
-        <option value="공과대학"><option value="생명시스템대학"><option value="신과대학"><option value="사회과학대학">
-        <option value="음악대학"><option value="생활과학대학"><option value="교육과학대학"><option value="언더우드국제대학">
-        <option value="글로벌인재대학"><option value="의과대학"><option value="치과대학"><option value="간호대학"><option value="약학대학">
-      </datalist>
-      <p class="err" data-for="college"></p>
-    </div>
-
-    <h2 class="sub2">장학금 지급 안내</h2>
-    <div class="privacy">
-      <p>장학금 지급을 위해 <strong>연세포털에 본인 계좌번호가 등록되어 있는지</strong> 확인해 주세요.<br>계좌번호는 이 양식에서 받지 않습니다.</p>
-      <label class="choice"><input type="checkbox" name="portal" required> 연세포털에 계좌번호가 등록되어 있는지 확인했습니다.</label>
-      <p class="err" data-for="portal"></p>
-    </div>
-
-    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-    <div class="privacy">
-      <p><strong>개인정보 수집·이용 안내</strong><br>
-      수집 항목: 이름, 학번, 소속 대학<br>
-      이용 목적: 상장 제작<br>
-      보유 기간: 시상식 종료 후 3개월<br>
-      동의하지 않을 수 있으나, 동의하지 않으면 제출할 수 없습니다.</p>
-      <label class="choice"><input type="checkbox" name="agree" required> 위 내용에 동의합니다.</label>
-      <p class="err" data-for="agree"></p>
-    </div>
-
-    <p id="formErr" class="err" role="alert"></p>
-    <button id="submit" type="submit">제출하기</button>
-  </form>
-
-  <section id="done" class="card" hidden>
-    <h2>제출되었습니다</h2>
-    <dl id="summary"></dl>
-    <p class="muted">수정하려면 같은 학번으로 다시 제출해 주세요.</p>
-  </section>
-
-  <footer class="foot">문의 032-749-3323 · umlibrary20@yonsei.ac.kr</footer>
-</main>
-<script src="config.js"></script>
-<script src="notice.js"></script>
+<script>location.replace('./');</script>
+<p><a href="./">시상식 안내 보기</a></p>
 </body>
 </html>
