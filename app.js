@@ -7,6 +7,14 @@
   var formErr = document.getElementById('formErr');
   var url = (window.APP_CONFIG || {}).APPS_SCRIPT_URL;
 
+  // 접수 마감: config.js 의 CLOSED 를 true 로 두면 양식 대신 마감 안내를 보여줌
+  if ((window.APP_CONFIG || {}).CLOSED) {
+    form.hidden = true;
+    document.getElementById('closed').hidden = false;
+    document.querySelector('.lead').hidden = true;
+    return;
+  }
+
   // 시간표를 바꾸면 apps-script/Code.gs 의 DAYS, TIMES 도 함께 고칩니다.
   var DAYS = [['12/7(월)', '12월 7일(월)'], ['12/8(화)', '12월 8일(화)']];
   var TIMES = ['10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
@@ -125,6 +133,10 @@
         throw new Error((res && res.error) || 'failed');
       })
       .catch(function (err) {
+        if (err.message === 'closed') {
+          formErr.textContent = '신청이 마감되었습니다. 문의는 아래 연락처로 부탁드립니다.';
+          return;
+        }
         if (err.message === 'taken') {
           setErr('slot', '방금 다른 팀이 예약한 시간입니다. 다른 시간을 선택해 주세요.');
           formErr.textContent = '참석 시간을 다시 선택해 주세요.';
